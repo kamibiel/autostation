@@ -50,6 +50,25 @@ chests and stores the results in the chest where you already keep them.
 | `Ctrl+F5` | Toggle tracking of the nearest station |
 | `Ctrl+F11` | List tracked stations in the log |
 
+## Station speed and queue (new in 1.0.5)
+
+Set in the [KamiHub](https://github.com/kamibiel/kami-hub) menu (**F6**) or in `AutoStation\config.ini`:
+
+| Option | Values |
+|---|---|
+| Station speed | game · x2 · x3 · x5 · x10 · instant (about half a second per item) |
+| Queue slots | game · x2 · x3 · x5 (crafting stations only; applies the next time the world loads) |
+
+- Works on every crafting station (smelter, refinery, kiln, spinning wheel, cooking stations, glue factory,
+  paint mixer, drying rack…) and on the recipes that have their own time. Planters keep their growing time.
+- Items already in production finish at the speed they started with.
+- If you lower the queue size, empty the stations first: items above the new size may get stuck.
+
+```ini
+Speed = 1     ; 1, 2, 3, 5, 10 or instant
+Queue = 1     ; 1, 2, 3 or 5
+```
+
 ## Limitations (beta)
 
 - Works only while you are near the station (40 m by default): the game only uses chests close
@@ -91,6 +110,9 @@ Xbox Game Studios or Microsoft.
 ---
 
 ## Português
+
+**Novo na 1.0.5:** velocidade das estações (x2 a x10 ou instantâneo) e mais espaços na fila (x2 a x5), pelo
+menu do KamiHub (**F6**) ou pelo `config.ini`. Canteiros ficam na velocidade normal.
 
 Mantém as suas estações de produção funcionando com o que está nos baús. Coloque uma receita
 **uma vez** à mão no moedor, fornalha, forno, roda de fiar etc. — o AutoStation repõe a fila com

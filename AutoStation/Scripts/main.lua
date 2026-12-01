@@ -1,5 +1,5 @@
 --[[
-    AutoStation v1.0.4-beta - Grounded 2 (UE4SS Lua)
+    AutoStation v1.0.5-beta - Grounded 2 (UE4SS Lua)
     https://github.com/kamibiel/autostation
     -------------------------------------------------------------
     Keeps production stations (refinery/grinder, smelter, kiln, spinning
@@ -26,6 +26,14 @@
     Log: ...\Win64\ue4ss\UE4SS.log  (lines starting with [AutoStation])
 --]]
 
+-- Loops run on the game thread. A LoopAsync thread runs this mod's Lua at the same time as the game
+-- thread runs its callbacks (new objects, hooks), which can corrupt the mod's Lua state and crash the game.
+local LoopAsync = function(ms, fn)
+    if LoopInGameThreadWithDelay then return LoopInGameThreadWithDelay(ms, function() fn() end) end
+    return _G.LoopAsync(ms, fn)
+end
+
+
 ------------------------------------------------------------------
 -- CONFIG
 ------------------------------------------------------------------
@@ -49,7 +57,7 @@ local Config = {
 }
 ------------------------------------------------------------------
 
-local VERSION = "1.0.4-beta"
+local VERSION = "1.0.5-beta"
 local TAG = "[AutoStation] "
 local function log(m) print(TAG .. m .. "\n") end
 local function vlog(m) if Config.Verbose then log(m) end end
@@ -573,3 +581,7 @@ LoopAsync(Config.TickMs, function()
 end)
 
 log("v" .. VERSION .. " loaded. Queue a recipe by hand once; Ctrl+F5 toggles the nearest station.")
+
+-- Station speed (x2, x3, x5, x10 or instant), set from the KamiHub menu: see speed.lua
+local okSpeed, errSpeed = pcall(require, "speed")
+if not okSpeed then log("station speed not loaded: " .. tostring(errSpeed)) end

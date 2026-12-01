@@ -33,6 +33,14 @@ Stand at a station with chests nearby and queue a recipe by hand. Keep playing n
 [*][b]Ctrl+F11[/b] - list tracked stations in the log
 [/list]
 
+[size=4][b]Station speed and queue (new in 1.0.5)[/b][/size]
+Set in the [url=https://github.com/kamibiel/kami-hub]KamiHub[/url] menu ([b]F6[/b]) or in [i]AutoStation\config.ini[/i]:
+[list]
+[*][b]Station speed[/b]: game, x2, x3, x5, x10 or instant (about half a second per item)
+[*][b]Queue slots[/b]: game, x2, x3 or x5 (crafting stations only; applies the next time the world loads)
+[/list]
+Works on every crafting station and on the recipes that have their own time. Planters keep their growing time. If you lower the queue size, empty the stations first.
+
 [size=4][b]Limitations (beta)[/b][/size]
 [list]
 [*]Works only while you are near the station (40 m by default) - the game only uses chests close to the player for crafting.
@@ -53,4 +61,5 @@ Top of [i]AutoStation\Scripts\main.lua[/i]: check interval, chest radius (15 m),
 
 [line]
 [size=4][b]Português (BR)[/b][/size]
+[b]Novo na 1.0.5:[/b] velocidade das estações (x2 a x10 ou instantâneo) e mais espaços na fila (x2 a x5), pelo menu do KamiHub (F6) ou pelo config.ini. Canteiros ficam na velocidade normal.
 Coloque uma receita [b]uma vez[/b] à mão no moedor, fornalha, forno, roda de fiar etc. O AutoStation repõe a fila com os ingredientes dos baús próximos e guarda o resultado no baú onde você já guarda aquele item. O resultado vai direto para o baú, sem passar pela mochila. Mantém uma reserva de 10 de cada ingrediente nos baús (configurável). Se faltar no baú, a estação espera (sua mochila não é usada). Funciona com você por perto. [b]Faça backup do save antes.[/b]

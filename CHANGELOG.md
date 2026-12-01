@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.5-beta — 2026-12-01
+- New: station speed (x2, x3, x5, x10 or instant) and longer queues (x2 to x5) for crafting stations,
+  set in the KamiHub menu (F6) or in `AutoStation\config.ini`. Replaces the Processingx2 .pak.
+- Recipes with their own time (hatchery, buggy buffing) follow the station speed; planters keep the game's
+  growing time.
+- The queue size is changed only when a station is created (world loading or newly built): changing it on
+  a running station could crash the game.
+- Loops now run on the game thread (fixes rare crashes inside UE4SS on long sessions).
+
 ## 1.0.4-beta — 2026-10-27
 - New: ingredient reserve. A station stops refilling when that would leave fewer than
   `Reserve` (default 10) of an ingredient in the nearby chests, so you keep some on hand for
